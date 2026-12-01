@@ -5,7 +5,8 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-npm ci\nnpm test
+npm ci
+npm test
 ```
 
 ## Rules
