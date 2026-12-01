@@ -1,5 +1,5 @@
 /**
- * Constants mirrored from omacom/sigmaos (branch `quattro`, v4.0.x).
+ * Constants mirrored from omacom/omarchy (branch `quattro`, v4.0.x).
  * When SigmaOS changes one of these, change it here — the validator must agree with the installer.
  */
 

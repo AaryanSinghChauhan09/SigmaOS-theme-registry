@@ -18,7 +18,7 @@ export const CDN_BASE_URL = (process.env.CDN_BASE_URL ?? 'https://cdn.themes.sig
 );
 
 /** This repository on GitHub: where submissions, their pull requests and notices live. */
-export const REGISTRY_REPO = process.env.GITHUB_REPOSITORY ?? 'omacom/sigmaos-theme-registry';
+export const REGISTRY_REPO = process.env.GITHUB_REPOSITORY ?? 'omacom/omarchy-theme-registry';
 
 /** The marketplace site, for links in the build digest. */
 export const SITE_URL = (process.env.SITE_URL ?? 'https://themes.sigmaos.org').replace(/\/$/, '');

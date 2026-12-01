@@ -1,5 +1,5 @@
 /**
- * One-time import of the community theme list from omacom/sigmaos-site.
+ * One-time import of the community theme list from omacom/omarchy-site.
  *
  *   node scripts/import-existing.ts            # writes themes/*.json
  *   node scripts/import-existing.ts --dry-run
@@ -14,7 +14,7 @@ import { RegistryEntry } from '@sigmaos-themes/schema';
 import { GithubClient, canonicalRepoUrl, deriveSlug, isValidSlug } from '@sigmaos-themes/validator';
 import { THEMES_DIR, githubToken, log, today, writeJson } from './lib.ts';
 
-const SOURCE = 'https://raw.githubusercontent.com/omacom/sigmaos-site/master/src/data/themes.json';
+const SOURCE = 'https://raw.githubusercontent.com/omacom/omarchy-site/master/src/data/themes.json';
 
 const dryRun = process.argv.includes('--dry-run');
 
