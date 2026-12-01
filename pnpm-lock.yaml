@@ -112,10 +112,10 @@ importers:
       '@aws-sdk/client-s3':
         specifier: ^3.1127.0
         version: 3.1127.0
-      '@omarchy-themes/schema':
+      '@sigmaos-themes/schema':
         specifier: workspace:*
         version: link:packages/schema
-      '@omarchy-themes/validator':
+      '@sigmaos-themes/validator':
         specifier: workspace:*
         version: link:packages/validator
       sharp:
@@ -158,7 +158,7 @@ importers:
 
   packages/validator:
     dependencies:
-      '@omarchy-themes/schema':
+      '@sigmaos-themes/schema':
         specifier: workspace:*
         version: link:../schema
       smol-toml:

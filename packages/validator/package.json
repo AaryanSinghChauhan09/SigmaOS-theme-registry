@@ -1,5 +1,5 @@
 {
-	"name": "@omarchy-themes/validator",
+	"name": "@sigmaos-themes/validator",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
@@ -7,7 +7,7 @@
 		".": "./src/index.ts"
 	},
 	"dependencies": {
-		"@omarchy-themes/schema": "workspace:*",
+		"@sigmaos-themes/schema": "workspace:*",
 		"smol-toml": "^1.8.0"
 	}
 }

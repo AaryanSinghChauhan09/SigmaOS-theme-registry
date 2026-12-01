@@ -105,7 +105,7 @@ export function noticeBody(theme: BrokenTheme, codes: string[], first: boolean):
 	const lines = [
 		healthMarker(theme.slug, codes),
 		first
-			? `${who} **${theme.name}** (\`${theme.slug}\`) is not listed on the Omarchy theme marketplace right now: the catalog build found a problem in [the repository](${theme.repo}).`
+			? `${who} **${theme.name}** (\`${theme.slug}\`) is not listed on the SigmaOS theme marketplace right now: the catalog build found a problem in [the repository](${theme.repo}).`
 			: `${who} The problems with **${theme.name}** (\`${theme.slug}\`) changed; it is still not listed.`,
 		''
 	];

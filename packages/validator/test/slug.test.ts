@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { assignSlug, canonicalRepoUrl, deriveSlug, isValidSlug } from '../src/slug.ts';
 
-describe('deriveSlug (mirrors omarchy-theme-install)', () => {
+describe('deriveSlug (mirrors sigmaos-theme-install)', () => {
 	it.each([
-		['https://github.com/x/omarchy-tokyo-night-theme', 'tokyo-night'],
-		['https://github.com/x/omarchy-Tokyo-Night-theme.git', 'tokyo-night'],
-		['git@github.com:x/omarchy-flexoki_light-theme.git', 'flexoki_light'],
-		['https://github.com/x/omarchy-c++-theme', 'c++'],
+		['https://github.com/x/sigmaos-tokyo-night-theme', 'tokyo-night'],
+		['https://github.com/x/sigmaos-Tokyo-Night-theme.git', 'tokyo-night'],
+		['git@github.com:x/sigmaos-flexoki_light-theme.git', 'flexoki_light'],
+		['https://github.com/x/sigmaos-c++-theme', 'c++'],
 		['https://github.com/JJDizz1L/aetheria', 'aetheria'],
 		['https://github.com/tahayvr/matte-black-theme', 'matte-black'],
-		['https://github.com/x/omarchy-agentuity.theme', 'agentuity.theme'],
-		['https://github.com/x/omarchy-theme', 'theme'],
+		['https://github.com/x/sigmaos-agentuity.theme', 'agentuity.theme'],
+		['https://github.com/x/sigmaos-theme', 'theme'],
 		['https://github.com/x/repo/', 'repo']
 	])('%s → %s', (url, slug) => {
 		expect(deriveSlug(url)).toBe(slug);
@@ -42,7 +42,7 @@ describe('canonicalRepoUrl', () => {
 });
 
 describe('assignSlug', () => {
-	const repo = 'https://github.com/Alice/omarchy-dracula-theme';
+	const repo = 'https://github.com/Alice/sigmaos-dracula-theme';
 	it('uses the derived name when it is free', () => {
 		expect(assignSlug(repo, 'Alice', ['nord-x'])).toBe('dracula');
 	});
@@ -50,7 +50,7 @@ describe('assignSlug', () => {
 		expect(assignSlug(repo, 'Alice', ['dracula'])).toBe('dracula-alice');
 	});
 	it('appends the owner when the name is a built-in theme', () => {
-		expect(assignSlug('https://github.com/Bob/omarchy-nord-theme', 'Bob', [])).toBe('nord-bob');
+		expect(assignSlug('https://github.com/Bob/sigmaos-nord-theme', 'Bob', [])).toBe('nord-bob');
 	});
 	it('leaves an unusable name for the validator to report', () => {
 		expect(assignSlug('https://github.com/x/-bad', 'x', ['-bad'])).toBe('-bad');

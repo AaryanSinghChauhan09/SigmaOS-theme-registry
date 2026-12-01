@@ -2,7 +2,7 @@
 
 Curator-only settings that sit on top of the registry entries. They are applied when the catalog is built and are never touched by submissions, so re-submitting a theme cannot undo a curator decision. Edit these files by hand (or via a pull request); the build workflow picks them up on push to `master`.
 
-Both files are validated against `Overrides` in `packages/schema/src/index.ts`. A slug must be a valid theme slug (`^[a-z0-9_][a-z0-9._+-]*$`, the same rule Omarchy applies to install names); unknown keys are rejected.
+Both files are validated against `Overrides` in `packages/schema/src/index.ts`. A slug must be a valid theme slug (`^[a-z0-9_][a-z0-9._+-]*$`, the same rule SigmaOS applies to install names); unknown keys are rejected.
 
 ## `featured.json`
 
@@ -29,4 +29,4 @@ The reason is for maintainers and appears in `dist/report.json` under `hidden`; 
 
 ## Slugs, not names
 
-Slugs are what Omarchy derives from the repository name (`omarchy-` prefix and `-theme` suffix removed, lowercased), so they can differ from the display name: "Black Gold" is `blackgold`, "Harbor Dark" is `harbordark`. Check `themes/` for the file name if in doubt.
+Slugs are what SigmaOS derives from the repository name (`sigmaos-` prefix and `-theme` suffix removed, lowercased), so they can differ from the display name: "Black Gold" is `blackgold`, "Harbor Dark" is `harbordark`. Check `themes/` for the file name if in doubt.

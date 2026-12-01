@@ -1,5 +1,5 @@
 name: Submit a theme
-description: List your Omarchy theme on themes.omarchy.org
+description: List your SigmaOS theme on themes.sigmaos.org
 title: 'Submit: '
 labels: [submission]
 body:
@@ -12,7 +12,7 @@ body:
         hours. If it fails, fix the repo and comment `/recheck`.
 
         The theme must be a public GitHub repository with `colors.toml`, `backgrounds/` and
-        `preview.png` at its root — see [what the validator checks](https://themes.omarchy.org/docs/validation).
+        `preview.png` at its root — see [what the validator checks](https://themes.sigmaos.org/docs/validation).
 
         The repository's description and topics show up on the theme page: set a one-line description,
         and add descriptive topics (e.g. `warm`, `neon`, `anime`, `minimal`) — they become the theme's tags.
@@ -20,8 +20,8 @@ body:
     id: repo
     attributes:
       label: Repository URL
-      description: The install URL, exactly as you would pass it to `omarchy theme install`.
-      placeholder: https://github.com/user/omarchy-yourtheme-theme
+      description: The install URL, exactly as you would pass it to `sigmaos theme install`.
+      placeholder: https://github.com/user/sigmaos-yourtheme-theme
     validations:
       required: true
   - type: input

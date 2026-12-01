@@ -6,7 +6,7 @@ describe('deriveTags', () => {
 		expect(
 			deriveTags({
 				slug: 'nujabes',
-				topics: ['omarchy', 'omarchy-theme', 'archlinux', 'hyprland', 'lofi', 'warm', 'dark']
+				topics: ['sigmaos', 'sigmaos-theme', 'archlinux', 'hyprland', 'lofi', 'warm', 'dark']
 			})
 		).toEqual(['lofi', 'warm']);
 		expect(
@@ -21,7 +21,7 @@ describe('deriveTags', () => {
 		expect(
 			deriveTags({
 				slug: 'cobalt2',
-				topics: ['cobalt2-theme', 'cobalt2', 'omarchy-blue-theme', 'Neon']
+				topics: ['cobalt2-theme', 'cobalt2', 'sigmaos-blue-theme', 'Neon']
 			})
 		).toEqual(['blue', 'neon']);
 		expect(deriveTags({ slug: 'black-gold', topics: ['blackgold', 'gold'] })).toEqual(['gold']);

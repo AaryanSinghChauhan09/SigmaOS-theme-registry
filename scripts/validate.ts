@@ -1,7 +1,7 @@
 /**
  * Validate one or more themes exactly the way the catalog build does.
  *
- *   node scripts/validate.ts https://github.com/owner/omarchy-x-theme   # any repo, listed or not
+ *   node scripts/validate.ts https://github.com/owner/sigmaos-x-theme   # any repo, listed or not
  *   node scripts/validate.ts x                                            # a registry slug
  *   node scripts/validate.ts --changed                                    # entries changed vs origin/master, and overrides/ (CI)
  *   node scripts/validate.ts --json                                       # machine-readable output
@@ -18,8 +18,8 @@ import {
 	deriveSlug,
 	reportToMarkdown,
 	validateTheme
-} from '@omarchy-themes/validator';
-import type { ValidationReport } from '@omarchy-themes/schema';
+} from '@sigmaos-themes/validator';
+import type { ValidationReport } from '@sigmaos-themes/schema';
 import { githubToken, loadOverrides, loadRegistry, log, probeImage } from './lib.ts';
 
 const exec = promisify(execFile);

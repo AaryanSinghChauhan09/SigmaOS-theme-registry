@@ -1,5 +1,5 @@
 /**
- * One-time import of the community theme list from omacom/omarchy-site.
+ * One-time import of the community theme list from omacom/sigmaos-site.
  *
  *   node scripts/import-existing.ts            # writes themes/*.json
  *   node scripts/import-existing.ts --dry-run
@@ -10,11 +10,11 @@
  */
 import { access } from 'node:fs/promises';
 import { join } from 'node:path';
-import { RegistryEntry } from '@omarchy-themes/schema';
-import { GithubClient, canonicalRepoUrl, deriveSlug, isValidSlug } from '@omarchy-themes/validator';
+import { RegistryEntry } from '@sigmaos-themes/schema';
+import { GithubClient, canonicalRepoUrl, deriveSlug, isValidSlug } from '@sigmaos-themes/validator';
 import { THEMES_DIR, githubToken, log, today, writeJson } from './lib.ts';
 
-const SOURCE = 'https://raw.githubusercontent.com/omacom/omarchy-site/master/src/data/themes.json';
+const SOURCE = 'https://raw.githubusercontent.com/omacom/sigmaos-site/master/src/data/themes.json';
 
 const dryRun = process.argv.includes('--dry-run');
 
@@ -36,7 +36,7 @@ async function exists(p: string): Promise<boolean> {
 const res = await fetch(SOURCE);
 if (!res.ok) throw new Error(`Fetch ${SOURCE}: ${res.status}`);
 const site = (await res.json()) as SiteTheme[];
-log(`Fetched ${site.length} entries from omarchy-site`);
+log(`Fetched ${site.length} entries from sigmaos-site`);
 
 const seen = new Map<string, SiteTheme>();
 const skipped: string[] = [];

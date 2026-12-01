@@ -8,7 +8,7 @@ import {
 	INSTALLED_THEME_FILES,
 	PREVIEW_CANDIDATES,
 	SWITCHER_PREVIEW_FILES
-} from '@omarchy-themes/schema';
+} from '@sigmaos-themes/schema';
 
 export interface TreeFile {
 	/** path relative to the theme root, POSIX separators */
@@ -76,7 +76,7 @@ export async function walkTree(root: string): Promise<TreeInfo> {
 }
 
 /**
- * Files Omarchy will drop for a repo-installed theme (`stage_installed_theme`). The name check
+ * Files SigmaOS will drop for a repo-installed theme (`stage_installed_theme`). The name check
  * runs on top-level entries only — subdirectories are copied as they are — so a nested `.lua`
  * is kept, as upstream keeps it.
  */
@@ -92,11 +92,11 @@ export function ignoredOnInstall(tree: TreeInfo): string[] {
 }
 
 /**
- * What a marketplace install puts on the machine: the exact names `omarchy theme install <name>`
+ * What a marketplace install puts on the machine: the exact names `sigmaos theme install <name>`
  * checks out (`INSTALLED_THEME_FILES`, `SWITCHER_PREVIEW_FILES`, `INSTALLED_NOTICE_FILES`), the
- * backgrounds Omarchy picks up (supported image and video formats directly under `backgrounds/`,
+ * backgrounds SigmaOS picks up (supported image and video formats directly under `backgrounds/`,
  * any case), `shell.<section>.toml` overrides, and a legacy `alacritty.toml` only when there is no
- * `colors.toml` for Omarchy to derive one from. Informational — Omarchy's sparse checkout is what
+ * `colors.toml` for SigmaOS to derive one from. Informational — SigmaOS's sparse checkout is what
  * enforces it. Symlinks are never listed. Sorted, relative to the theme root.
  */
 export function installedFiles(tree: TreeInfo): string[] {
@@ -122,9 +122,9 @@ export function installedFiles(tree: TreeInfo): string[] {
 }
 
 export interface BackgroundInfo {
-	/** direct children of backgrounds/ that Omarchy will pick up */
+	/** direct children of backgrounds/ that SigmaOS will pick up */
 	usable: TreeFile[];
-	/** files under backgrounds/ Omarchy will NOT pick up (subfolders, unsupported extensions) */
+	/** files under backgrounds/ SigmaOS will NOT pick up (subfolders, unsupported extensions) */
 	skipped: TreeFile[];
 	hasVideo: boolean;
 	totalBytes: number;
@@ -155,8 +155,8 @@ export function inspectBackgrounds(tree: TreeInfo): BackgroundInfo {
 	};
 }
 
-/** Find the best preview image the same way the Omarchy switcher and the gallery would. */
-/** The `preview.*` file Omarchy's theme switcher would use, or null. No fallbacks. */
+/** Find the best preview image the same way the SigmaOS switcher and the gallery would. */
+/** The `preview.*` file SigmaOS's theme switcher would use, or null. No fallbacks. */
 export function findPreview(tree: TreeInfo): string | null {
 	for (const c of PREVIEW_CANDIDATES) if (tree.rootFiles.has(c)) return c;
 	return null;

@@ -27,10 +27,10 @@ jobs:
           ISSUE=$(printf '%s' "$BODY" | grep -oiE 'closes #[0-9]+' | head -1 | grep -oE '[0-9]+' || true)
           if [ -n "$ISSUE" ]; then
             gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label validated,auto-approve,needs-changes --add-label published
-            # PRE-LAUNCH COPY. themes.omarchy.org is not public yet, so this deliberately does not
+            # PRE-LAUNCH COPY. themes.sigmaos.org is not public yet, so this deliberately does not
             # link the theme page. Once the marketplace is live, delete this message and restore:
             #
-            #   Merged. Your theme will be at https://themes.omarchy.org/themes/$SLUG after the next
+            #   Merged. Your theme will be at https://themes.sigmaos.org/themes/$SLUG after the next
             #   catalog build — those run every six hours, so give it a little time to show up. It
             #   follows your default branch from now on, so pushes to the repo update the listing at
             #   the next build too.

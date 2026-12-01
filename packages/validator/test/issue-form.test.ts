@@ -3,7 +3,7 @@ import { parseIssueForm } from '../src/issue-form.ts';
 
 const body = `### Repository URL
 
-https://github.com/someone/omarchy-nujabes-theme
+https://github.com/someone/sigmaos-nujabes-theme
 
 ### Theme name
 
@@ -22,7 +22,7 @@ _No response_
 describe('parseIssueForm', () => {
 	it('reads fields by label', () => {
 		const f = parseIssueForm(body);
-		expect(f.repo).toBe('https://github.com/someone/omarchy-nujabes-theme');
+		expect(f.repo).toBe('https://github.com/someone/sigmaos-nujabes-theme');
 		expect(f.name).toBe('Nujabes');
 		expect(f.checks['The preview and backgrounds contain no personal information.']).toBe(true);
 		expect(f.checks['Something optional']).toBe(false);

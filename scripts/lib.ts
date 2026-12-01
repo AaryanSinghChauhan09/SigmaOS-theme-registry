@@ -3,8 +3,8 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { Overrides, RegistryEntry, type RegistryEntry as Entry } from '@omarchy-themes/schema';
-import type { DigestTheme } from '@omarchy-themes/validator';
+import { Overrides, RegistryEntry, type RegistryEntry as Entry } from '@sigmaos-themes/schema';
+import type { DigestTheme } from '@sigmaos-themes/validator';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const THEMES_DIR = join(ROOT, 'themes');
@@ -12,16 +12,16 @@ export const OVERRIDES_DIR = join(ROOT, 'overrides');
 export const DIST_DIR = join(ROOT, 'dist');
 export const WORK_DIR = join(ROOT, '.work');
 
-export const CDN_BASE_URL = (process.env.CDN_BASE_URL ?? 'https://cdn.themes.omarchy.org').replace(
+export const CDN_BASE_URL = (process.env.CDN_BASE_URL ?? 'https://cdn.themes.sigmaos.org').replace(
 	/\/$/,
 	''
 );
 
 /** This repository on GitHub: where submissions, their pull requests and notices live. */
-export const REGISTRY_REPO = process.env.GITHUB_REPOSITORY ?? 'omacom/omarchy-theme-registry';
+export const REGISTRY_REPO = process.env.GITHUB_REPOSITORY ?? 'omacom/sigmaos-theme-registry';
 
 /** The marketplace site, for links in the build digest. */
-export const SITE_URL = (process.env.SITE_URL ?? 'https://themes.omarchy.org').replace(/\/$/, '');
+export const SITE_URL = (process.env.SITE_URL ?? 'https://themes.sigmaos.org').replace(/\/$/, '');
 
 /** Where the build writes its change digest: capped for the pinned issue, and in full. */
 export const DIGEST_PATH = join(WORK_DIR, 'digest.md');
@@ -58,7 +58,7 @@ export async function fetchPublishedCatalog(): Promise<{
 
 /**
  * The code a validation report depends on: the validator modules `validateTheme` runs and the
- * schema with its mirrored Omarchy constants. The build keeps a cached report only while this is
+ * schema with its mirrored SigmaOS constants. The build keeps a cached report only while this is
  * unchanged, so a rule change (or a fixed false positive) reaches every theme on the next build,
  * not only those whose artist happens to push.
  */

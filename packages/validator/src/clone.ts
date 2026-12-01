@@ -21,7 +21,7 @@ export async function cloneRepo(
 	repoUrl: string,
 	opts: { sha?: string | undefined; baseDir?: string | undefined; timeoutMs?: number } = {}
 ): Promise<Checkout> {
-	const base = opts.baseDir ?? (await mkdtemp(join(tmpdir(), 'omarchy-theme-')));
+	const base = opts.baseDir ?? (await mkdtemp(join(tmpdir(), 'sigmaos-theme-')));
 	const dir = opts.baseDir ? base : base;
 	const timeout = opts.timeoutMs ?? 120_000;
 	const git = (args: string[], cwd?: string) =>

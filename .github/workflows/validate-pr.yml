@@ -46,7 +46,7 @@ jobs:
             const fs = require('fs');
             const body = fs.readFileSync('report.md', 'utf8').trim();
             if (!body) return;
-            const marker = '<!-- omarchy-themes-validation -->';
+            const marker = '<!-- sigmaos-themes-validation -->';
             const { data: comments } = await github.rest.issues.listComments({
               ...context.repo, issue_number: context.issue.number, per_page: 100
             });

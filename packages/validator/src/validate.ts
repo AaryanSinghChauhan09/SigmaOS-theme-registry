@@ -7,7 +7,7 @@ import {
 	THRESHOLDS,
 	type Finding,
 	type ValidationReport
-} from '@omarchy-themes/schema';
+} from '@sigmaos-themes/schema';
 import type { RepoMeta } from './github.ts';
 import {
 	detectGeneration,
@@ -40,7 +40,7 @@ export interface ValidateOptions {
 	meta?: RepoMeta | null;
 	/**
 	 * The install name: the registry entry's slug for a listed theme, or `assignSlug`'s answer for
-	 * a submission. Defaults to what Omarchy derives from the repo name.
+	 * a submission. Defaults to what SigmaOS derives from the repo name.
 	 */
 	slug?: string;
 	/** slugs already in the registry (excluding this theme's own, when re-validating) */
@@ -116,8 +116,8 @@ export function repoFindings(
 			'REPO_TOO_LARGE',
 			`Repository is ${fmtMb(meta.sizeKb * 1024)}; the limit is ${fmtMb(LIMITS.repoSizeBytes)}.`
 		);
-	if (!meta.topics.includes('omarchy-theme'))
-		r.warn('REPO_NO_TOPIC', 'Add the GitHub topic `omarchy-theme` so the theme is discoverable.');
+	if (!meta.topics.includes('sigmaos-theme'))
+		r.warn('REPO_NO_TOPIC', 'Add the GitHub topic `sigmaos-theme` so the theme is discoverable.');
 	if (!meta.license) r.warn('REPO_NO_LICENSE', 'GitHub reports no recognised license.');
 	return { errors: r.errors, warnings: r.warnings };
 }
@@ -140,7 +140,7 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 	if (!isValidSlug(slug)) {
 		r.error(
 			'SLUG_INVALID',
-			`Repository name gives the install name "${slug}", which Omarchy refuses. It must match ^[a-z0-9_][a-z0-9._+-]*$ (rename the repo).`
+			`Repository name gives the install name "${slug}", which SigmaOS refuses. It must match ^[a-z0-9_][a-z0-9._+-]*$ (rename the repo).`
 		);
 	} else {
 		// A listed theme keeps its slug whatever the repo is called, so only a maintainer can fix it.
@@ -149,8 +149,8 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 			r.error(
 				'SLUG_BUILTIN',
 				listed
-					? `"${slug}" is now a built-in Omarchy theme name; a maintainer must give this theme a different install name.`
-					: `"${slug}" is a built-in Omarchy theme name; a community theme cannot shadow it. Rename the repo.`
+					? `"${slug}" is now a built-in SigmaOS theme name; a maintainer must give this theme a different install name.`
+					: `"${slug}" is a built-in SigmaOS theme name; a community theme cannot shadow it. Rename the repo.`
 			);
 		if (taken.has(slug))
 			r.error(
@@ -158,10 +158,10 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 				`"${slug}" is already the install name of another listed theme. Rename the repo so it gets a different one.`
 			);
 		const repoName = basename(opts.repoUrl);
-		if (!/^omarchy-.+-theme$/i.test(repoName))
+		if (!/^sigmaos-.+-theme$/i.test(repoName))
 			r.warn(
 				'REPO_NAME_CONVENTION',
-				`Recommended repo name is omarchy-${derived}-theme (it installs as "${slug}" either way).`
+				`Recommended repo name is sigmaos-${derived}-theme (it installs as "${slug}" either way).`
 			);
 	}
 
@@ -183,7 +183,7 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 	if (!tree.rootFiles.has('colors.toml') && nested)
 		r.error(
 			'THEME_NESTED',
-			`Theme files must be at the repository root; found ${nested.path}. Omarchy clones the whole repo and looks at the top level only.`,
+			`Theme files must be at the repository root; found ${nested.path}. SigmaOS clones the whole repo and looks at the top level only.`,
 			nested.path
 		);
 
@@ -210,7 +210,7 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 				paletteSource = 'alacritty.toml';
 				r.warn(
 					'PALETTE_LEGACY',
-					'No colors.toml; the palette is derived from alacritty.toml the way Omarchy does on install. Add a colors.toml for full control.',
+					'No colors.toml; the palette is derived from alacritty.toml the way SigmaOS does on install. Add a colors.toml for full control.',
 					'alacritty.toml'
 				);
 			} catch (e) {
@@ -261,14 +261,14 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 		if (palette.unknownKeys.length)
 			r.warn(
 				'PALETTE_UNKNOWN_KEYS',
-				`Unknown keys are ignored by Omarchy: ${palette.unknownKeys.join(', ')}.`,
+				`Unknown keys are ignored by SigmaOS: ${palette.unknownKeys.join(', ')}.`,
 				paletteSource!
 			);
 		paletteComplete = isCompletePalette(palette.colors);
 		if (!paletteComplete && !missing.length)
 			r.warn(
 				'PALETTE_PARTIAL',
-				'Palette is missing optional keys; Omarchy will derive them, but explicit values render better.',
+				'Palette is missing optional keys; SigmaOS will derive them, but explicit values render better.',
 				paletteSource!
 			);
 
@@ -301,12 +301,12 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 	if (backgrounds.usable.length === 0)
 		r.warn(
 			'BACKGROUNDS_NONE',
-			'No backgrounds/ images found; Omarchy will fall back to a default wallpaper.'
+			'No backgrounds/ images found; SigmaOS will fall back to a default wallpaper.'
 		);
 	for (const f of backgrounds.skipped)
 		r.warn(
 			'BACKGROUND_SKIPPED',
-			'Omarchy only picks up supported image/video files directly inside backgrounds/.',
+			'SigmaOS only picks up supported image/video files directly inside backgrounds/.',
 			f.path
 		);
 	if (backgrounds.hasVideo)
@@ -341,7 +341,7 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 	if (!previewPath) {
 		r.error(
 			'PREVIEW_MISSING',
-			'No preview.png at the repository root. Omarchy shows this file in its theme switcher, so add a 16:9 screenshot of the theme on a real desktop as preview.png.'
+			'No preview.png at the repository root. SigmaOS shows this file in its theme switcher, so add a 16:9 screenshot of the theme on a real desktop as preview.png.'
 		);
 	} else {
 		const pf = tree.files.find((f) => f.path === previewPath)!;
@@ -392,7 +392,7 @@ export async function validateTheme(opts: ValidateOptions): Promise<ValidationRe
 	if (iconsTheme !== null && !/^Yaru(-[a-z]+)?$/.test(iconsTheme))
 		r.warn(
 			'ICONS_THEME_UNKNOWN',
-			`icons.theme is "${iconsTheme}"; Omarchy ships Yaru variants only.`,
+			`icons.theme is "${iconsTheme}"; SigmaOS ships Yaru variants only.`,
 			'icons.theme'
 		);
 	const keyboardRgb = (await readRootFile(opts.dir, 'keyboard.rgb'))?.trim();

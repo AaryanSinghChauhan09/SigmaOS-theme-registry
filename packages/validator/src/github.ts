@@ -39,7 +39,7 @@ export class GithubClient {
 	constructor(opts: GithubClientOptions = {}) {
 		this.#token = opts.token ?? process.env.GITHUB_TOKEN;
 		this.#fetch = opts.fetchImpl ?? fetch;
-		this.#ua = opts.userAgent ?? 'omarchy-themes-registry';
+		this.#ua = opts.userAgent ?? 'sigmaos-themes-registry';
 	}
 
 	#get(path: string): Promise<Response> {
@@ -303,7 +303,7 @@ interface GraphqlRepo {
 
 export interface RepoSnapshot {
 	meta: RepoMeta;
-	/** HEAD of the default branch (what `omarchy theme install` checks out); null for an empty repo */
+	/** HEAD of the default branch (what `sigmaos theme install` checks out); null for an empty repo */
 	headSha: string | null;
 }
 

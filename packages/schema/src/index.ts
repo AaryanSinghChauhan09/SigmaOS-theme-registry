@@ -83,7 +83,7 @@ export const CatalogTheme = z.strictObject({
 	colors: Palette,
 	generation: Generation,
 	ignored_on_install: z.array(z.string()),
-	installed_files: z.array(z.string()).describe('what `omarchy theme install <name>` checks out'),
+	installed_files: z.array(z.string()).describe('what `sigmaos theme install <name>` checks out'),
 	backgrounds: z.strictObject({
 		count: z.int().nonnegative(),
 		has_video: z.boolean(),
@@ -99,14 +99,14 @@ export const CatalogTheme = z.strictObject({
 	warnings: z.array(z.string()),
 	install: z
 		.string()
-		.describe('the command to paste: `omarchy theme install <slug>`, pinned to `commit`')
+		.describe('the command to paste: `sigmaos theme install <slug>`, pinned to `commit`')
 });
 export type CatalogTheme = z.infer<typeof CatalogTheme>;
 
 export const Catalog = z.strictObject({
 	schema_version: z.literal(CATALOG_SCHEMA_VERSION),
 	generated_at: isoDateTime,
-	omarchy_min: z.string(),
+	sigmaos_min: z.string(),
 	themes: z.array(CatalogTheme)
 });
 export type Catalog = z.infer<typeof Catalog>;
@@ -163,7 +163,7 @@ export const ValidationReport = z.strictObject({
 			total_bytes: z.int().nonnegative()
 		}),
 		preview_path: z.string().nullable(),
-		/** what `omarchy theme install <name>` checks out; see `installedFiles` */
+		/** what `sigmaos theme install <name>` checks out; see `installedFiles` */
 		installed_files: z.array(z.string()),
 		has_readme: z.boolean(),
 		has_license_file: z.boolean(),

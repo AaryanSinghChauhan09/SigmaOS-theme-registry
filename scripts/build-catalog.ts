@@ -6,7 +6,7 @@
  *   node scripts/build-catalog.ts --no-clone     # reuse .work/cache only (offline sanity check)
  *
  * For every registry entry: fetch GitHub metadata → resolve the default branch HEAD (what
- * `omarchy theme install` clones) → clone at that commit (skipped when the cache already has that SHA) →
+ * `sigmaos theme install` clones) → clone at that commit (skipped when the cache already has that SHA) →
  * validate → render previews → emit a CatalogTheme.
  *
  * A theme whose repo is at fault (missing, private, failing validation, no renderable preview)
@@ -23,13 +23,13 @@ import {
 	CatalogMin,
 	CatalogTheme,
 	CATALOG_SCHEMA_VERSION,
-	OMARCHY_MIN_VERSION,
+	SIGMAOS_MIN_VERSION,
 	type CatalogMinTheme,
 	type CatalogTheme as CatalogThemeT,
 	type Finding,
 	type RegistryEntry,
 	type ValidationReport
-} from '@omarchy-themes/schema';
+} from '@sigmaos-themes/schema';
 import {
 	GithubClient,
 	cloneRepo,
@@ -41,7 +41,7 @@ import {
 	installedChanges,
 	ISSUE_COMMENT_LIMIT,
 	type FileChange
-} from '@omarchy-themes/validator';
+} from '@sigmaos-themes/validator';
 import {
 	CDN_BASE_URL,
 	DIGEST_FULL_PATH,
@@ -186,7 +186,7 @@ async function buildOne(entry: RegistryEntry): Promise<Outcome> {
 		return { slug, status: 'missing' };
 	}
 
-	// Validate exactly what `omarchy theme install` clones: HEAD of the default branch.
+	// Validate exactly what `sigmaos theme install` clones: HEAD of the default branch.
 	// (Tags are ignored on purpose — they are rarely maintained and would pin stale previews.)
 	const sha = snapshot.headSha;
 	if (!sha) return unreachable('could not resolve HEAD');
@@ -304,7 +304,7 @@ async function buildOne(entry: RegistryEntry): Promise<Outcome> {
 		// Repository hygiene (topic, license, name, archived…) is for the artist's submission report.
 		// A marketplace install only checks out theme files, so it says nothing to someone installing.
 		warnings: report.warnings.filter((w) => !w.code.startsWith('REPO_')).map((w) => w.code),
-		install: `omarchy theme install ${slug}`
+		install: `sigmaos theme install ${slug}`
 	} satisfies CatalogThemeT);
 
 	record.lastGood = theme;
@@ -336,7 +336,7 @@ const themes = outcomes
 const catalog = Catalog.parse({
 	schema_version: CATALOG_SCHEMA_VERSION,
 	generated_at: now,
-	omarchy_min: OMARCHY_MIN_VERSION,
+	sigmaos_min: SIGMAOS_MIN_VERSION,
 	themes
 });
 const min = CatalogMin.parse({

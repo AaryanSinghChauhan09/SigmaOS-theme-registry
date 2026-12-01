@@ -1,4 +1,4 @@
-import { INSTALLED_NOTICE_FILES, type CatalogTheme } from '@omarchy-themes/schema';
+import { INSTALLED_NOTICE_FILES, type CatalogTheme } from '@sigmaos-themes/schema';
 
 /** What the digest needs from a catalog entry; the previous catalog is read loosely by these. */
 export type DigestTheme = Pick<

@@ -1,12 +1,12 @@
 /**
- * Constants mirrored from omacom/omarchy (branch `quattro`, v4.0.x).
- * When Omarchy changes one of these, change it here — the validator must agree with the installer.
+ * Constants mirrored from omacom/sigmaos (branch `quattro`, v4.0.x).
+ * When SigmaOS changes one of these, change it here — the validator must agree with the installer.
  */
 
-/** `bin/omarchy-theme-install`: the derived directory name must match this. */
+/** `bin/sigmaos-theme-install`: the derived directory name must match this. */
 export const SLUG_RE = /^[a-z0-9_][a-z0-9._+-]*$/;
 
-/** Built-in themes shipped in `$OMARCHY_PATH/themes`. Reserved slugs — a community theme cannot shadow one. */
+/** Built-in themes shipped in `$SIGMAOS_PATH/themes`. Reserved slugs — a community theme cannot shadow one. */
 export const BUILTIN_THEMES = [
 	'catppuccin-latte',
 	'catppuccin',
@@ -33,7 +33,7 @@ export const BUILTIN_THEMES = [
 ] as const;
 
 /**
- * `bin/omarchy-theme-set` → `stage_installed_theme`: files dropped from a theme installed from a git repo.
+ * `bin/sigmaos-theme-set` → `stage_installed_theme`: files dropped from a theme installed from a git repo.
  * Any top-level `*.lua` file and any symlink are also dropped (handled by pattern, not by name).
  * The check runs on top-level entries only; `stage_installed_dir` copies subdirectories as they are.
  */
@@ -46,13 +46,13 @@ export const INSTALL_DENIED_FILES = [
 ] as const;
 
 /**
- * Root files a marketplace install (`omarchy theme install <name>`) checks out of a theme repo:
- * the sparse-checkout patterns in `bin/omarchy-theme-install`, which are the files Omarchy reads
+ * Root files a marketplace install (`sigmaos theme install <name>`) checks out of a theme repo:
+ * the sparse-checkout patterns in `bin/sigmaos-theme-install`, which are the files SigmaOS reads
  * from a theme (manual: "What an installed theme can contain") — the palette, the files the
  * built-in themes ship and the template outputs a theme may pre-supply. Also checked out:
  * `SWITCHER_PREVIEW_FILES`, `INSTALLED_NOTICE_FILES`, `backgrounds/*`, `shell.<section>.toml`,
  * and `alacritty.toml` when there is no `colors.toml` to derive from (see `installedFiles`).
- * Keep in sync with Omarchy.
+ * Keep in sync with SigmaOS.
  */
 export const INSTALLED_THEME_FILES = [
 	'colors.toml',
@@ -72,7 +72,7 @@ export const BACKGROUND_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 
 export const BACKGROUND_VIDEO_EXTENSIONS = ['mp4', 'm4v', 'mov', 'webm', 'mkv', 'avi'] as const;
 
 /**
- * Every preview name `omarchy-theme-switcher` → `find_preview` looks for, in its order (it matches
+ * Every preview name `sigmaos-theme-switcher` → `find_preview` looks for, in its order (it matches
  * them case-insensitively; a marketplace install checks out these exact lowercase names).
  */
 export const SWITCHER_PREVIEW_FILES = [
@@ -154,7 +154,7 @@ export const PALETTE_KEYS = [
 ] as const;
 
 /**
- * Legacy `colors.toml` key names still accepted by `omarchy-theme-color`, mapped to current names.
+ * Legacy `colors.toml` key names still accepted by `sigmaos-theme-color`, mapped to current names.
  * `color0..15` follow the ANSI order.
  */
 export const PALETTE_LEGACY_ALIASES: Record<string, (typeof PALETTE_KEYS)[number]> = {
@@ -218,14 +218,14 @@ export const THRESHOLDS = {
 /** Catalog contract version. Bump only on breaking changes to the catalog shape. */
 export const CATALOG_SCHEMA_VERSION = 1;
 
-/** Minimum Omarchy version the catalog's install semantics assume. */
-export const OMARCHY_MIN_VERSION = '4.0.0';
+/** Minimum SigmaOS version the catalog's install semantics assume. */
+export const SIGMAOS_MIN_VERSION = '4.0.0';
 
 /** Catalog tags are derived from GitHub repo topics; these say nothing about the look. */
 export const TAG_DENYLIST = new Set([
-	'omarchy',
-	'omarchy-theme',
-	'omarchy-themes',
+	'sigmaos',
+	'sigmaos-theme',
+	'sigmaos-themes',
 	'theme',
 	'themes',
 	'color-scheme',
@@ -285,6 +285,6 @@ export const TAG_DENYLIST = new Set([
 ]);
 /** Any topic containing one of these is platform boilerplate, whatever surrounds it. */
 export const TAG_DENY_PATTERN =
-	/omarchy|hyprland|linux|ric(e|ing)|wallpaper|dotfile|wayland|waybar/;
+	/sigmaos|hyprland|linux|ric(e|ing)|wallpaper|dotfile|wayland|waybar/;
 export const TAG_RE = /^[a-z0-9-]{2,24}$/;
 export const MAX_TAGS = 5;

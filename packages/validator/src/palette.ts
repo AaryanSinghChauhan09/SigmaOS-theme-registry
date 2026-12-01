@@ -5,7 +5,7 @@ import {
 	PALETTE_LEGACY_ALIASES,
 	PALETTE_REQUIRED_KEYS,
 	type Palette
-} from '@omarchy-themes/schema';
+} from '@sigmaos-themes/schema';
 
 type Hue = (typeof HUES)[number];
 type Mode = 'dark' | 'light';
@@ -18,7 +18,7 @@ export interface PaletteResult {
 	badKeys: string[];
 	/** unknown keys, kept for warnings */
 	unknownKeys: string[];
-	/** extra non-colour keys Omarchy understands (e.g. hyprland_active_border) */
+	/** extra non-colour keys SigmaOS understands (e.g. hyprland_active_border) */
 	extras: Record<string, string>;
 }
 
@@ -76,7 +76,7 @@ export function normalizePalette(raw: Record<string, unknown>): PaletteResult {
 }
 
 /**
- * Mirrors `omarchy-theme-colors-from-alacritty`: pull the primary/normal/bright tables out of a
+ * Mirrors `sigmaos-theme-colors-from-alacritty`: pull the primary/normal/bright tables out of a
  * legacy alacritty.toml. Only used when colors.toml is absent.
  */
 export function paletteFromAlacritty(text: string): PaletteResult {
@@ -103,7 +103,7 @@ export function paletteFromAlacritty(text: string): PaletteResult {
 	if (c.bright?.white) out.bright_foreground = c.bright.white;
 	if (out.blue && !out.accent) out.accent = out.blue;
 	// Alacritty allows keywords such as "CellForeground" here; drop anything that is not a colour
-	// instead of reporting it — the file was never written for Omarchy's palette rules.
+	// instead of reporting it — the file was never written for SigmaOS's palette rules.
 	for (const [k, v] of Object.entries(out)) if (normalizeHex(v) === null) delete out[k];
 	return normalizePalette(out);
 }
@@ -124,7 +124,7 @@ function hexToRgb(hex: string): [number, number, number] {
 	];
 }
 
-/** `omarchy-theme-color` fallback: r+g+b > 382 → light. */
+/** `sigmaos-theme-color` fallback: r+g+b > 382 → light. */
 export function modeFromBackground(background: string): Mode {
 	const [r, g, b] = hexToRgb(background);
 	return r + g + b > 382 ? 'light' : 'dark';

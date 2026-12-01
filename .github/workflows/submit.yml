@@ -139,7 +139,7 @@ jobs:
       - name: Report on the issue
         run: |
           {
-            echo '<!-- omarchy-themes-submission -->'
+            echo '<!-- sigmaos-themes-submission -->'
             cat report.md
           } > comment.md
           gh issue comment "$ISSUE" --body-file comment.md
@@ -156,8 +156,8 @@ jobs:
           REPO: ${{ needs.validate.outputs.repo }}
           OWNER: ${{ needs.validate.outputs.owner }}
         run: |
-          git config user.name 'omarchy-themes-bot'
-          git config user.email 'omarchy-themes-bot@users.noreply.github.com'
+          git config user.name 'sigmaos-themes-bot'
+          git config user.email 'sigmaos-themes-bot@users.noreply.github.com'
           BRANCH="submit/$SLUG"
           git checkout -B "$BRANCH"
           git add themes/

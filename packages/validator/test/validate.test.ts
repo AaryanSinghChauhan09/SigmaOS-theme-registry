@@ -37,8 +37,8 @@ bright_magenta = "#bb9af7"
 const meta = (over: Partial<RepoMeta> = {}): RepoMeta => ({
 	id: 42,
 	owner: 'x',
-	name: 'omarchy-fixture-theme',
-	htmlUrl: 'https://github.com/x/omarchy-fixture-theme',
+	name: 'sigmaos-fixture-theme',
+	htmlUrl: 'https://github.com/x/sigmaos-fixture-theme',
 	description: 'fixture',
 	isPrivate: false,
 	isArchived: false,
@@ -48,7 +48,7 @@ const meta = (over: Partial<RepoMeta> = {}): RepoMeta => ({
 	pushedAt: '2026-09-01T00:00:00Z',
 	createdAt: '2026-08-01T00:00:00Z',
 	license: 'MIT',
-	topics: ['omarchy-theme'],
+	topics: ['sigmaos-theme'],
 	sizeKb: 100,
 	missing: false,
 	movedTo: null,
@@ -94,7 +94,7 @@ describe('validateTheme', () => {
 		});
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-fixture-theme',
+			repoUrl: 'https://github.com/x/sigmaos-fixture-theme',
 			meta: meta(),
 			probeImage: probe
 		});
@@ -111,7 +111,7 @@ describe('validateTheme', () => {
 			backgrounds: { count: 2, has_video: false }
 		});
 		expect(r.warnings.map((w) => w.code)).toEqual([]);
-		// a marketplace install checks out what Omarchy reads plus LICENSE/README; colors.fish is neither
+		// a marketplace install checks out what SigmaOS reads plus LICENSE/README; colors.fish is neither
 		expect(r.facts.installed_files).toEqual([
 			'LICENSE',
 			'README.md',
@@ -142,7 +142,7 @@ describe('validateTheme', () => {
 		});
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-hybrid-theme',
+			repoUrl: 'https://github.com/x/sigmaos-hybrid-theme',
 			probeImage: probe
 		});
 		expect(r.ok).toBe(true);
@@ -189,7 +189,7 @@ cyan = "#689d6a"`,
 		});
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-legacy-theme',
+			repoUrl: 'https://github.com/x/sigmaos-legacy-theme',
 			probeImage: probe
 		});
 		expect(r.ok).toBe(true);
@@ -197,7 +197,7 @@ cyan = "#689d6a"`,
 		expect(r.facts.palette_source).toBe('alacritty.toml');
 		expect(r.facts.mode).toBe('dark');
 		expect(r.facts.preview_path).toBe('preview.jpg');
-		// no colors.toml, so alacritty.toml is checked out for Omarchy to derive the palette from
+		// no colors.toml, so alacritty.toml is checked out for SigmaOS to derive the palette from
 		expect(r.facts.installed_files).toEqual(['alacritty.toml', 'backgrounds/a.jpg', 'preview.jpg']);
 		expect(r.warnings.map((w) => w.code)).toContain('PALETTE_LEGACY');
 		expect(r.warnings.map((w) => w.code)).toContain('MODE_UNDECLARED');
@@ -225,7 +225,7 @@ cyan = "#689d6a"`,
 		await symlink('README.md', join(dir, 'link.md'));
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-Bad Name-theme',
+			repoUrl: 'https://github.com/x/sigmaos-Bad Name-theme',
 			meta: meta({ isPrivate: true, isArchived: true }),
 			takenSlugs: ['bad name'],
 			probeImage: probe
@@ -244,7 +244,7 @@ cyan = "#689d6a"`,
 		const dir = await fixture('assigned', { 'colors.toml': TOKYO, 'preview.png': 'x' });
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-assigned-theme',
+			repoUrl: 'https://github.com/x/sigmaos-assigned-theme',
 			slug: 'assigned-x',
 			takenSlugs: ['assigned'],
 			probeImage: probe
@@ -261,7 +261,7 @@ cyan = "#689d6a"`,
 		);
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-limits-theme',
+			repoUrl: 'https://github.com/x/sigmaos-limits-theme',
 			takenSlugs: ['limits'],
 			probeImage: async () => ({ width: 640, height: 360 })
 		});
@@ -283,7 +283,7 @@ cyan = "#689d6a"`,
 		await chmod(join(dir, 'install.sh'), 0o755);
 		const r = await validateTheme({
 			dir,
-			repoUrl: 'https://github.com/x/omarchy-payload-theme',
+			repoUrl: 'https://github.com/x/sigmaos-payload-theme',
 			probeImage: probe
 		});
 		expect(r.ok).toBe(true);

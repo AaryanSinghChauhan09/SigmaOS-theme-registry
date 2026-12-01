@@ -10,7 +10,7 @@ import {
 const theme = (slug: string, commit: string, over: Partial<DigestTheme> = {}): DigestTheme => ({
 	slug,
 	name: slug[0]!.toUpperCase() + slug.slice(1),
-	repo: `https://github.com/artist/omarchy-${slug}-theme`,
+	repo: `https://github.com/artist/sigmaos-${slug}-theme`,
 	commit: commit.padEnd(40, '0'),
 	author: { login: 'artist', url: 'https://github.com/artist' },
 	preview: {
@@ -89,7 +89,7 @@ describe('renderDigest', () => {
 		expect(d.markdown).toContain('previews/dune/aaa/480.webp');
 		expect(d.markdown).toContain('previews/dune/bbb/480.webp');
 		expect(d.markdown).toContain(
-			'backgrounds/2.jpg`](https://github.com/artist/omarchy-dune-theme/blob/'
+			'backgrounds/2.jpg`](https://github.com/artist/sigmaos-dune-theme/blob/'
 		);
 		expect(d.markdown).toContain('**Newly listed or back (1)**');
 		expect(d.markdown).toContain('https://themes.test/themes/fresh');

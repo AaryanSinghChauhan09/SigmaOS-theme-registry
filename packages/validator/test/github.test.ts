@@ -15,7 +15,7 @@ const node = (owner: string, name: string, over: Record<string, unknown> = {}) =
 	createdAt: '2026-08-01T00:00:00Z',
 	diskUsage: 1636,
 	licenseInfo: { spdxId: 'MIT' },
-	repositoryTopics: { nodes: [{ topic: { name: 'omarchy-theme' } }] },
+	repositoryTopics: { nodes: [{ topic: { name: 'sigmaos-theme' } }] },
 	defaultBranchRef: { name: 'main', target: { oid: 'a'.repeat(40) } },
 	...over
 });
@@ -38,9 +38,9 @@ const snap = (v: RepoSnapshot | Error | undefined) => {
 
 describe('GithubClient.repos', () => {
 	it('maps each repo to its metadata and default-branch HEAD', async () => {
-		const { client } = fakeGraphql(() => ({ data: { r0: node('alice', 'omarchy-x-theme') } }));
-		const out = await client.repos(['https://github.com/alice/omarchy-x-theme']);
-		const s = snap(out.get('https://github.com/alice/omarchy-x-theme'));
+		const { client } = fakeGraphql(() => ({ data: { r0: node('alice', 'sigmaos-x-theme') } }));
+		const out = await client.repos(['https://github.com/alice/sigmaos-x-theme']);
+		const s = snap(out.get('https://github.com/alice/sigmaos-x-theme'));
 		expect(s.headSha).toBe('a'.repeat(40));
 		expect(s.meta).toMatchObject({
 			id: 7,
@@ -49,17 +49,17 @@ describe('GithubClient.repos', () => {
 			stars: 3,
 			sizeKb: 1636,
 			license: 'MIT',
-			topics: ['omarchy-theme'],
+			topics: ['sigmaos-theme'],
 			missing: false,
 			movedTo: null
 		});
 	});
 
 	it('reports a renamed repo as moved', async () => {
-		const { client } = fakeGraphql(() => ({ data: { r0: node('bob', 'omarchy-x-theme') } }));
-		const out = await client.repos(['https://github.com/old-bob/omarchy-x-theme']);
-		expect(snap(out.get('https://github.com/old-bob/omarchy-x-theme')).meta.movedTo).toBe(
-			'https://github.com/bob/omarchy-x-theme'
+		const { client } = fakeGraphql(() => ({ data: { r0: node('bob', 'sigmaos-x-theme') } }));
+		const out = await client.repos(['https://github.com/old-bob/sigmaos-x-theme']);
+		expect(snap(out.get('https://github.com/old-bob/sigmaos-x-theme')).meta.movedTo).toBe(
+			'https://github.com/bob/sigmaos-x-theme'
 		);
 	});
 
@@ -123,10 +123,10 @@ describe('GithubClient.pendingSubmissions', () => {
 					{ head: { ref: 'submit/gone' } }
 				]);
 			if (path === '/repos/o/r/contents/themes/nord.json?ref=submit%2Fnord')
-				return Response.json(entry('https://github.com/a/omarchy-nord-theme'));
+				return Response.json(entry('https://github.com/a/sigmaos-nord-theme'));
 			return new Response('{}', { status: 404 });
 		}) as typeof fetch;
 		const pending = await new GithubClient({ token: 't', fetchImpl }).pendingSubmissions('o/r');
-		expect([...pending]).toEqual([['nord', 'https://github.com/a/omarchy-nord-theme']]);
+		expect([...pending]).toEqual([['nord', 'https://github.com/a/sigmaos-nord-theme']]);
 	});
 });

@@ -6,7 +6,7 @@
  *   node scripts/notify-artists.ts --dry-run   # print what it would post, change nothing
  *   node scripts/notify-artists.ts --max-new 5 # first notices per run (default 10)
  *
- * Env: GITHUB_TOKEN (issues: write), GITHUB_REPOSITORY (default omacom/omarchy-theme-registry).
+ * Env: GITHUB_TOKEN (issues: write), GITHUB_REPOSITORY (default omacom/sigmaos-theme-registry).
  * Reads dist/report.json and dist/v1/catalog.json from the build.
  */
 import { join } from 'node:path';
@@ -20,7 +20,7 @@ import {
 	repoOwnerAndName,
 	type BrokenTheme,
 	type HealthIssue
-} from '@omarchy-themes/validator';
+} from '@sigmaos-themes/validator';
 import {
 	DIST_DIR,
 	REGISTRY_REPO as REPO,
@@ -47,7 +47,7 @@ async function api<T>(method: string, path: string, body?: unknown): Promise<T> 
 		headers: {
 			accept: 'application/vnd.github+json',
 			authorization: `Bearer ${token}`,
-			'user-agent': 'omarchy-themes-registry',
+			'user-agent': 'sigmaos-themes-registry',
 			'x-github-api-version': '2022-11-28',
 			...(body === undefined ? {} : { 'content-type': 'application/json' })
 		},

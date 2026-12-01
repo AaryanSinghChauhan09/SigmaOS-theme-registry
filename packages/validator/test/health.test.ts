@@ -9,7 +9,7 @@ import {
 	type HealthInput
 } from '../src/health.ts';
 
-const repo = (slug: string) => `https://github.com/artist/omarchy-${slug}-theme`;
+const repo = (slug: string) => `https://github.com/artist/sigmaos-${slug}-theme`;
 
 const broken = (slug: string, errors: string[], over: Partial<BrokenTheme> = {}): BrokenTheme => ({
 	slug,

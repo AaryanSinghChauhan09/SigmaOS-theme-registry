@@ -1,7 +1,7 @@
 /**
  * Turn a submission (issue form or flags) into a validated `themes/<slug>.json`.
  *
- *   node scripts/submit.ts --repo https://github.com/o/omarchy-x-theme --name "X" --submitted-by login
+ *   node scripts/submit.ts --repo https://github.com/o/sigmaos-x-theme --name "X" --submitted-by login
  *   node scripts/submit.ts --issue-body-file body.md --submitted-by login --write --json
  *
  * Prints a JSON result (with --json) or the Markdown report. Never exits non-zero for a bad
@@ -20,8 +20,8 @@ import {
 	reportToMarkdown,
 	repoFindings,
 	validateTheme
-} from '@omarchy-themes/validator';
-import { RegistryEntry, type Finding, type ValidationReport } from '@omarchy-themes/schema';
+} from '@sigmaos-themes/validator';
+import { RegistryEntry, type Finding, type ValidationReport } from '@sigmaos-themes/schema';
 import {
 	REGISTRY_REPO,
 	THEMES_DIR,
@@ -50,7 +50,7 @@ interface Result {
 	submitted_by: string;
 	/** submitter owns the repo (user) or is a public member of the owning org */
 	owner_verified: boolean;
-	/** what Omarchy derives from the repo name; differs from `slug` when that name was taken */
+	/** what SigmaOS derives from the repo name; differs from `slug` when that name was taken */
 	derived_slug: string | null;
 	/** set when this repo is already in the registry */
 	existing_slug: string | null;
@@ -198,7 +198,7 @@ function toMarkdown(r: Result): string {
 	lines.push('');
 	if (r.slug && r.derived_slug && r.slug !== r.derived_slug)
 		lines.push(
-			`\`${r.derived_slug}\` is already the name of another theme, so this one installs as \`${r.slug}\`: \`omarchy theme install ${r.slug}\`.`,
+			`\`${r.derived_slug}\` is already the name of another theme, so this one installs as \`${r.slug}\`: \`sigmaos theme install ${r.slug}\`.`,
 			''
 		);
 	if (r.ok) {
