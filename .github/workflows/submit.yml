@@ -56,12 +56,12 @@ jobs:
       repo: ${{ steps.validate.outputs.repo }}
       owner: ${{ steps.validate.outputs.owner }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: pnpm
@@ -86,7 +86,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           cat report.md >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: submission
           path: |
@@ -112,7 +112,7 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
       SUBMITTER: ${{ github.event.issue.user.login }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           token: ${{ secrets.SUBMIT_TOKEN || secrets.GITHUB_TOKEN }}
 
@@ -124,7 +124,7 @@ jobs:
           gh issue comment "$ISSUE" --body "Validation could not finish ([run log]($RUN_URL)). This is a problem on our side, not with your theme: GitHub may be rate limiting us, or the repository took too long to clone. Comment \`/recheck\` to try again in a while."
           exit 1
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: submission
 
