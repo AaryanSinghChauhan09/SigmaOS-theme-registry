@@ -6,7 +6,7 @@
  *   node scripts/notify-artists.ts --dry-run   # print what it would post, change nothing
  *   node scripts/notify-artists.ts --max-new 5 # first notices per run (default 10)
  *
- * Env: GITHUB_TOKEN (issues: write), GITHUB_REPOSITORY (default omacom/omarchy-theme-registry).
+ * Env: GITHUB_TOKEN (issues: write), GITHUB_REPOSITORY (default AaryanSinghChauhan09/SigmaOS-theme-registry).
  * Reads dist/report.json and dist/v1/catalog.json from the build.
  */
 import { join } from 'node:path';
