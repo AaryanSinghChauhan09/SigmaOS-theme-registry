@@ -2,7 +2,7 @@ name: Build catalog
 
 on:
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - 'overrides/**'
       - 'packages/**'

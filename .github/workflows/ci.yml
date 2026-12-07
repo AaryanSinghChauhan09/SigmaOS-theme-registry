@@ -6,7 +6,7 @@ on:
       - 'themes/**'
       - 'overrides/**'
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - 'packages/**'
       - 'scripts/**'
