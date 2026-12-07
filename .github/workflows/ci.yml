@@ -11,6 +11,9 @@ on:
       - 'packages/**'
       - 'scripts/**'
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
