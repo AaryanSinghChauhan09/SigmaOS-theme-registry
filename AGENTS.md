@@ -19,3 +19,7 @@ npm test
 - Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
 - Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-theme-registry-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
