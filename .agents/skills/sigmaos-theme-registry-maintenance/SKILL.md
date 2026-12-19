@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-registry-maintenance
-description: Maintain SigmaOS-theme-registry (sigmaos): Maintain SigmaOS-theme-registry implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-theme-registry (sigmaos): Maintain SigmaOS-theme-registry implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-theme-registry Maintenance & Parity Skill
