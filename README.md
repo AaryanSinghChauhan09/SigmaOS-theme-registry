@@ -106,12 +106,12 @@ For the complete SigmaOS Wiki catalog, see:
 
 Related SigmaOS **Desktop** repositories:
 
-- [SigmaOS-shell](../SigmaOS-shell/README.md) — SigmaOS desktop shell
-- [SigmaOS-shell-config](../SigmaOS-shell-config/README.md) — SigmaOS shell configuration
-- [SigmaOS-deskland](../SigmaOS-deskland/README.md) — SigmaOS Deskland desktop environment
-- [SigmaOS-hyprland-titlebars](../SigmaOS-hyprland-titlebars/README.md) — SigmaOS Hyprland titlebars
-- [SigmaOS-sddm](../SigmaOS-sddm/README.md) — SigmaOS display manager theme & config
-- [SigmaOS-ui](../SigmaOS-ui/README.md) — SigmaOS UI toolkit
-- [SigmaOS-theme-marketplace](../SigmaOS-theme-marketplace/README.md) — SigmaOS theme marketplace
-- [SigmaOS-themes-loops](../SigmaOS-themes-loops/README.md) — SigmaOS animated theme loops
-- [SigmaOS-themes-intros](../SigmaOS-themes-intros/README.md) — SigmaOS boot & login theme intros
+- [SigmaOS-shell](https://github.com/AaryanSinghChauhan09/SigmaOS-shell) — SigmaOS desktop shell
+- [SigmaOS-shell-config](https://github.com/AaryanSinghChauhan09/SigmaOS-shell-config) — SigmaOS shell configuration
+- [SigmaOS-deskland](https://github.com/AaryanSinghChauhan09/SigmaOS-deskland) — SigmaOS Deskland desktop environment
+- [SigmaOS-hyprland-titlebars](https://github.com/AaryanSinghChauhan09/SigmaOS-hyprland-titlebars) — SigmaOS Hyprland titlebars
+- [SigmaOS-sddm](https://github.com/AaryanSinghChauhan09/SigmaOS-sddm) — SigmaOS display manager theme & config
+- [SigmaOS-ui](https://github.com/AaryanSinghChauhan09/SigmaOS-ui) — SigmaOS UI toolkit
+- [SigmaOS-theme-marketplace](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-marketplace) — SigmaOS theme marketplace
+- [SigmaOS-themes-loops](https://github.com/AaryanSinghChauhan09/SigmaOS-themes-loops) — SigmaOS animated theme loops
+- [SigmaOS-themes-intros](https://github.com/AaryanSinghChauhan09/SigmaOS-themes-intros) — SigmaOS boot & login theme intros
