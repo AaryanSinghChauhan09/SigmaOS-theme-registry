@@ -1,6 +1,6 @@
 # SigmaOS-theme-registry
 
-SigmaOS -theme-registry component.
+> Forked from [AaryanSinghChauhan09/SigmaOS-theme-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-registry) (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
