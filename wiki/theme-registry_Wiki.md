@@ -24,10 +24,8 @@ AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
 Run the build/test/lint gates before committing:
 
 ```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
+npm ci
+npm test
 ```
 
 See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
