@@ -1,6 +1,6 @@
 # SigmaOS-theme-registry Component Wiki
 
-SigmaOS SigmaOS-theme-registry component
+Theme registry & index
 
 ## Overview
 
