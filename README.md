@@ -1,7 +1,5 @@
 # SigmaOS Theme Registry
 
-> Forked from [AaryanSinghChauhan09/SigmaOS-theme-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-registry) (MIT). See `SIGMAOS_FORK.md`.
-
 The list of community themes behind [themes.sigmaos.org](https://themes.sigmaos.org). Every theme here is a public GitHub repository that `sigmaos theme install` can clone; this repo only records which ones are listed, checks them automatically, and publishes the catalog that the website reads.
 
 ## Submit your theme
