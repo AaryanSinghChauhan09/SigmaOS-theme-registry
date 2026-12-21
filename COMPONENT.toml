@@ -1,6 +1,6 @@
 [component]
 name = "theme-registry"
-description = "> Forked from [AaryanSinghChauhan09/SigmaOS-theme-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-registry) (MIT). See `SIGMAOS_FORK.md`"
+description = "Theme registry & index"
 id = "sigmaos-theme-registry"
 kind = "component"
 license = "GPL-3.0-or-later"
