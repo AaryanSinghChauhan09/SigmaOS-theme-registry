@@ -10,5 +10,9 @@ category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
 
+[contract]
+provides = ["sigmaos-theme-registry"]
+depends_on = []
+
 [maturity]
 status = "implemented"

@@ -6,7 +6,7 @@ Theme registry & index
 
 SigmaOS-theme-registry is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-theme-registry`
 
 **Depends on:** (none)
 

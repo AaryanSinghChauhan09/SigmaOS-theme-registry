@@ -17,7 +17,7 @@
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
-- **Provides:** None declared
+- **Provides:** sigmaos-theme-registry
 - **Consolidation / Suite Status:** Consolidated into suite `theming` (`SigmaOS-theming-native`)
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present & Clean
