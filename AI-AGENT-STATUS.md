@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 1 shell script(s), ~79 LOC
 - **Language:** shell · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 5
-- **Last commit:** docs: replace generic wiki overview with real component description (2026-12-21)
-- **Working tree:** 3 uncommitted change(s)
+- **Last commit:** docs: sync component contract provides and agent status (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
