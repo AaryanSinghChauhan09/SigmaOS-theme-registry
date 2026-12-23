@@ -3,6 +3,7 @@ name = "SigmaOS-theme-registry"
 description = "Theme registry & index"
 id = "sigmaos-theme-registry"
 kind = "component"
+language = "shell"
 license = "GPL-3.0-or-later"
 
 [component.metadata]
@@ -16,3 +17,4 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "GitHub Actions CI workflow present"
