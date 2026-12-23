@@ -1,5 +1,5 @@
 [component]
-name = "theme-registry"
+name = "SigmaOS-theme-registry"
 description = "Theme registry & index"
 id = "sigmaos-theme-registry"
 kind = "component"
